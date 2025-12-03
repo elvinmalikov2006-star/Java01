@@ -7,9 +7,9 @@ public class Account {
            private double balance;
 
     public Account(String accountNumber, String ownerName, double balance) {
-        this.accountNumber = accountNumber;
-        this.ownerName = ownerName;
-        this.balance = balance;
+        setAccountNumber(accountNumber);
+        setBalance(balance);
+        setOwnerName(ownerName);
     }
 
     public Account() {
@@ -31,11 +31,12 @@ public class Account {
     public String toString() {
         return "Account{" +
                 "balance=" + balance +
+                "accountNumber=" + accountNumber +
                 "ownerName='" + ownerName + '\'' +
                 '}';
     }
     public void setAccountNumber(String accountNumber) {
-        if (accountNumber.isBlank() || accountNumber.trim().length() < 4){
+        if (accountNumber.isBlank() || accountNumber.length() < 4){
             System.out.println("Invalid account number");
             return;
         }
